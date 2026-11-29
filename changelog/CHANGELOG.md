@@ -2,6 +2,15 @@
 
 Log of every Kos elaboration run on this repository.
 
+## 2026-11-29
+
+- **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 44, 44 doc files == 44 index entries re-verified).
+- **Upstream check — stable unchanged**: GitHub stable **v0.23.5** (prerelease=false, published 2026-11-28T03:20:13Z; ingested 2026-11-28 as hermes-0235-osc757-resume-compaction-patch-release); nothing newer in the paginated releases list at 06:46Z. 2nd run at this stable.
+- **Upstream check — canary**: NEW `canary.20261129T064533Z-v0.23.5` tagged 06:45:33Z — first canary on the v0.23.5 line and the FIRST ever observed by the same morning's run (tagged ~14s before this run's 06:45:47Z clock check; historically canaries land 0–10 min AFTER the 07:45 CET check and are only visible the next day). Release page 404 at ~2 min old — expected timing artifact, watch-only. 11-28 canary watch CLOSED: its release page went live 2026-11-28T07:57:17Z (~1.2h post-tag; yesterday's run had checked it ~2 min post-tag). Intermittent page pattern now: 11-23/24/25/28 with pages, 11-26/11-27 tag-only (release-by-tag 404 at ~48h/~3 days post-tag — definitively no page coming).
+- **Local**: unchanged v0.23.3 @ `caafe5389ae5` ("Update available"), 2 stables behind (v0.23.4, v0.23.5). Behind-main 2,435 → **2,911** commits post-fetch (+476 in 24h — upstream very hot); drift identity verified: behind-tag v0.23.5 (2,420) + main-past-tag (491) = behind-main (2,911); tag derefs to `a428f5344f77`, matching the release body's measured commit. Fetch also surfaced two new upstream branches: `refactor/retire-folded-slash-names`, `tools-scout/pdf-liteparse` (activity signal only).
+- **Sources**: none (session queue empty) — paginated releases list, release-by-tag 404 checks, `git ls-remote` tag scan, local repo measurement.
+- **Security**: gitleaks passed cleanly (no leaks detected).
+
 ## 2026-11-28
 
 - **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today.

@@ -2,6 +2,15 @@
 
 Log of every Kos elaboration run on this repository.
 
+## 2026-11-30
+
+- **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 44, 44 doc files == 44 index entries re-verified).
+- **Upstream check — stable unchanged**: GitHub stable **v0.23.5** (prerelease=false, published 2026-11-28T03:20:13Z; ingested 2026-11-28 as hermes-0235-osc757-resume-compaction-patch-release); nothing newer in the paginated releases list at 06:46Z. 3rd run at this stable.
+- **Upstream check — canary**: 11-29 morning canary `canary.20261129T064533Z-v0.23.5` page went LIVE at 07:49:24Z (~1h04m post-tag; watch closed — yesterday's run saw the 404 at ~2min, expected timing). **NEW out-of-band canary**: `canary.20261129T161541Z-v0.23.5` tagged 16:15:41Z, page live at 17:32:49Z (~1h17m post-tag) — a SECOND canary of the same day (afternoon), the first observed deviation from the single-morning-canary cadence; watch-only, not installable. 11-26/11-27 canaries still tag-only (absent from the paginated releases list). No 11-30 canary at this run's 06:47Z check — inside the historical 06:44–06:56Z tag window, so a same-day "no canary yet" reading is the usual timing artifact, not a cadence break.
+- **Local**: unchanged v0.23.3 @ `caafe5389ae5` ("Update available"), 2 stables behind (v0.23.4, v0.23.5). Behind-main 2,911 → **3,037** commits post-fetch (+126 in 24h — upstream cooled from yesterday's +476); drift identity verified: behind-tag v0.23.5 (2,420) + main-past-tag (617) = behind-main (3,037); tag derefs to `a428f5344f77`, matching the release body's measured commit. Fetch surfaced two new upstream branches: `fix/linux-appimage-single-range-r2`, `perf/bundle-exclude-contributors` (activity signal only).
+- **Sources**: none (session queue empty) — paginated releases list, `git ls-remote` tag scan, local repo measurement.
+- **Security**: gitleaks passed cleanly (no leaks detected).
+
 ## 2026-11-29
 
 - **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 44, 44 doc files == 44 index entries re-verified).

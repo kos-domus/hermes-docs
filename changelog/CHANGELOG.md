@@ -2,6 +2,15 @@
 
 Log of every Kos elaboration run on this repository.
 
+## 2026-12-01
+
+- **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 44, 44 doc files == 44 index entries re-verified).
+- **Upstream check — stable unchanged**: GitHub stable **v0.23.5** (prerelease=false, published 2026-11-28T03:20:13Z; ingested 2026-11-28 as hermes-0235-osc757-resume-compaction-patch-release); nothing newer in the paginated releases list at 06:46Z. 4th run at this stable.
+- **Upstream check — canary (cadence now multi-daily)**: 2026-11-30 carried FIVE canaries — 06:58:26Z (page live 08:27:19Z ~1h29m post-tag, tagged 11 min after yesterday's 06:47Z check), 14:04:14Z / 16:23:45Z / 21:20:20Z (tag-only, absent from the releases list at 10–17h post-tag — well past the ~1–3h page-live window their same-day siblings hit), 23:29:22Z (page live 2026-12-01T02:36:12Z ~3h07m post-tag). Overnight continuation: `canary.20261201T024413Z-v0.23.5`, page live 05:31:02Z (~2h47m post-tag). After 11-29's first same-day double, the canary pipeline is now around-the-clock — watch-only (prerelease, not installable); same-day canaries split between page and tag-only, so the intermittent-page pattern persists at the intra-day scale. 11-26/11-27 canaries still tag-only. No 12-01 morning canary at this run's ~06:47Z check (tag window 06:44–06:56Z — usual timing artifact, not a cadence break).
+- **Local**: unchanged v0.23.3 @ `caafe5389ae5` ("Update available"), 2 stables behind (v0.23.4, v0.23.5). Behind-main 3,037 → **4,105** commits post-fetch (+1,068 in 24h — record heat; relay handshake/credential-lifecycle fixes dominate origin/main's newest commits); drift identity verified: behind-tag v0.23.5 (2,420) + main-past-tag (1,685) = behind-main (4,105); tag derefs to `a428f5344f77`, matching the release body's measured commit. Fetch surfaced 6 upstream branches newer than yesterday's newest two (wine2e-install/141458-red/-green CI lanes, fix/af-custom-provider-identity-pool/-switch, fix/af-redact-misses-yield, fix/p1-gwloop; activity signal only).
+- **Sources**: none (session queue empty) — paginated releases list, `git ls-remote` tag scan, local repo measurement.
+- **Security**: gitleaks passed cleanly (no leaks detected).
+
 ## 2026-11-30
 
 - **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 44, 44 doc files == 44 index entries re-verified).

@@ -2,6 +2,17 @@
 
 Log of every Kos elaboration run on this repository.
 
+## 2026-12-02
+
+- **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today; doc_count 44 → 45 via the upstream ingestion below (45 doc files == 45 index entries re-verified; strict index==frontmatter equality passed).
+- **Added**: hermes-0236-platforms-to-plugins-patch-release — reference doc for the new stable (window stats, platform-to-plugin migration, memory-provider removals, feature inventory, update paths).
+- **Updated**: docs/index.yaml — new entry inserted after the hermes-0235 release reference (release-doc grouping preserved), generated_at and doc_count bumped.
+- **Upstream check — NEW STABLE v0.23.6 (blind-window advance)**: GitHub stable **v0.23.6** (prerelease=false, published 2026-12-02T05:35:59Z, ~1h10m before this run's 06:45Z check; landed entirely after yesterday's run, which saw v0.23.5 as newest). Patch rollup measured at commit `a6d60eda2aa6`: **586 merged PRs, 974 closed issues, 2,533 non-merge commits** across 4,998 changed files (+165,466 / −103,936) — ~173% of the v0.23.5 window's PR count, the largest 0.23.x patch window so far. Tag derefs to the same commit; local `git rev-list --count v0.23.5..v0.23.6` = 2,545 (2,533 non-merge + 12 merges) confirms the body figure. Material changes: Feishu/Lark, QQ Bot, DingTalk, Weixin moved from core to plugins (auto-installed for existing homes; Feishu default, idle until configured) and the ByteRover + RetainDB memory providers removed. Full curated notes deferred to v0.24.0 per the body.
+- **Upstream check — canary (tag-only pattern persists)**: NEW tag-only canary `canary.20261201T070101Z-v0.23.5` — tagged 07:01:01Z on 12-01, ~14 min after yesterday's 06:47Z check (invisible to that run), release page still 404 at ~24h post-tag, well past the ~1–3h page-live window. No 12-02 morning canary at this run's 06:49Z check (tag window 06:44–06:56Z — usual timing artifact, not a cadence break). Watch-only.
+- **Local**: unchanged v0.23.3 @ `caafe5389ae5` ("Update available"), now **3 stables behind** (v0.23.4, v0.23.5, v0.23.6). Behind-main 4,105 → **5,476** post-fetch (+1,371 in 24h — new record, beating yesterday's +1,068); drift identity verified against the NEW tag baseline: behind-tag v0.23.6 (4,965) + main-past-tag (511) = behind-main (5,476). Fetch surfaced bot automation lanes (bot/js-autofix, bot/catalog-core-imports on 12-02) and 12-01 fix/feat lanes (amazon-ergo-catalog, deepagents-port/revoke-pauses-cron-jobs, 153063-loop-sync-io, install-e2e-leg-retry, idle-gateway-160281, af-zai-kimi-key-endpoint-routing, plugin-deps-missing-after-update, windows-elevated-tools-acl); activity signal only.
+- **Sources**: none (session queue empty) — upstream release body read in full, paginated releases list, `git ls-remote` tag scan, local repo measurement.
+- **Security**: gitleaks passed cleanly (no leaks detected).
+
 ## 2026-12-01
 
 - **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 44, 44 doc files == 44 index entries re-verified).

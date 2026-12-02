@@ -1,5 +1,5 @@
-generated_at: '2026-11-28'
-doc_count: 44
+generated_at: '2026-12-02'
+doc_count: 45
 categories:
 - getting-started
 - guides
@@ -504,6 +504,26 @@ docs:
   last_updated: '2026-11-28'
   version: 1
   hermes_version_min: 0.23.5
+- slug: hermes-0236-platforms-to-plugins-patch-release
+  title: Hermes Agent 0.23.6 Platforms-to-Plugins Patch Release Reference
+  category: reference
+  tags:
+  - release-notes
+  - patch-release
+  - rollup
+  - plugins
+  - feishu
+  - lark
+  - qq-bot
+  - dingtalk
+  - weixin
+  - memory-providers
+  - byterover
+  - retaindb
+  path: docs/reference/hermes-0236-platforms-to-plugins-patch-release.md
+  last_updated: '2026-12-02'
+  version: 1
+  hermes_version_min: 0.23.6
 - slug: mcp-server-setup
   title: MCP Server Setup Reference
   category: reference

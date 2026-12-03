@@ -2,6 +2,15 @@
 
 Log of every Kos elaboration run on this repository.
 
+## 2026-12-03
+
+- **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 45, 45 doc files == 45 index entries re-verified).
+- **Upstream check — stable unchanged**: GitHub stable **v0.23.6** (prerelease=false, published 2026-12-02T05:35:59Z; ingested 2026-12-02 as hermes-0236-platforms-to-plugins-patch-release); nothing newer in the paginated releases list at 06:45Z. 2nd run at this stable.
+- **Upstream check — canary (first on the v0.23.6 line, tag-only)**: NEW tag-only canary `canary.20261202T070040Z-v0.23.6` — tagged 07:00:40Z on 12-02, ~11 min after yesterday's 06:49Z check (invisible to that run); release page still 404 at ~24h post-tag, well past the ~1–3h page-live window — the intermittent tag-only pattern persists. Watch-only (prerelease, not installable). No 12-03 canary at this run's ~06:45Z check (tag window 06:44–06:56Z — usual timing artifact, not a cadence break).
+- **Local**: unchanged v0.23.3 @ `caafe5389ae5` ("Update available"), 3 stables behind (v0.23.4, v0.23.5, v0.23.6). Behind-main 5,476 → **6,179** commits post-fetch (+703 in 24h — cooled from yesterday's record +1,371); drift identity verified: behind-tag v0.23.6 (4,965) + main-past-tag (1,214) = behind-main (6,179); tag derefs to `a6d60eda2aa6`, matching the release body's measured commit. origin/main's newest commits are a fix(desktop) block (popover show/hide lifecycle, Type-label clipping, subagent popovers, sidebar chat announcements). Fetch surfaced 11 new upstream branches (buzz-port/webhook-grouped-updates, droid-inspired/approval-arm and scout-1202, feat/wcag-aa-theme-contrast, fix/collapsed-tool-call-rows, fix/composer-pasted-chip-contrast, fix/native-chrome-zoom-guard, fix/portal-status-bar-missing-items, fix/web-extract-challenge-pages, muse-code-inspired/delegation-route-instructions, perf/desktop-cross-page-pass) plus forced updates on the bot lanes; activity signal only.
+- **Sources**: none (session queue empty) — paginated releases list, `git ls-remote` tag scan, local repo measurement.
+- **Security**: gitleaks passed cleanly (no leaks detected).
+
 ## 2026-12-02
 
 - **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today; doc_count 44 → 45 via the upstream ingestion below (45 doc files == 45 index entries re-verified; strict index==frontmatter equality passed).

@@ -2,6 +2,15 @@
 
 Log of every Kos elaboration run on this repository.
 
+## 2026-12-04
+
+- **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 45, 45 doc files == 45 index entries re-verified).
+- **Upstream check — stable unchanged**: GitHub stable **v0.23.6** (prerelease=false, published 2026-12-02T05:35:59Z; ingested 2026-12-02 as hermes-0236-platforms-to-plugins-patch-release); nothing newer in the paginated releases list at 06:46Z. 3rd run at this stable.
+- **Upstream check — canary (tag-only pattern persists)**: `canary.20261203T070141Z-v0.23.6` (tagged 07:01:41Z on 12-03, ~15 min after yesterday's 06:45Z check — invisible to that run) still has NO release page at ~47h post-tag, far past the ~1–3h page-live window their same-day siblings hit — the intermittent tag-only pattern persists. Watch-only (prerelease, not installable). No 12-04 canary at this run's ~06:46Z check (tag window 06:44–06:56Z — usual timing artifact, not a cadence break).
+- **Local**: unchanged v0.23.3 @ `caafe5389ae5` ("Update available"), 3 stables behind (v0.23.4, v0.23.5, v0.23.6). Behind-main 6,179 → **6,614** commits post-fetch (+435 in 24h — cooldown continues from the +1,371 record); drift identity verified: behind-tag v0.23.6 (4,965) + main-past-tag (1,649) = behind-main (6,614); tag derefs to `a6d60eda2aa6`, matching the release body's measured commit. origin/main's newest commits are a fix(gateway) block (full-disk reply settlement, turn lease release retries, storage-error classification) plus the ESLint→Oxlint lint migration. Fetch surfaced ~35 new upstream branches (reflog-counted; MCP overhaul dominates: mcp-rewrite-1b/2, wave3-1/3-2/3-3/4-1/4-2, session-gate-400-reconnect; hadesk-327/328, mobile composer/keyboard, sid/ci-* lanes; activity signal only).
+- **Sources**: none (session queue empty) — paginated releases list, `git ls-remote` tag scan, local repo measurement.
+- **Security**: gitleaks passed cleanly (no leaks detected).
+
 ## 2026-12-03
 
 - **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 45, 45 doc files == 45 index entries re-verified).

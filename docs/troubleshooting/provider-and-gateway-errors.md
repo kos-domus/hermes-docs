@@ -20,8 +20,9 @@ sources:
 - sessions/2026-06-04-selfimprove-fleet-learner-tier1-fabric-spike.md
 - sessions/2026-06-09-fleet-outage-codex401-gws-reauth.md
 - sessions/2026-11-10-rotazione-chiavi-rete-e-memoria-fetta-1.md
-last_updated: '2026-11-11'
-version: 6
+- sessions/2026-12-25-glm-5-3-medium-rejected-and-executor-read-confinement.md
+last_updated: '2026-12-26'
+version: 7
 hermes_version_min: 0.14.0
 ---
 # Provider and Gateway Errors
@@ -189,6 +190,55 @@ split is silent until the old key is revoked.
 - Only then revoke the old key and confirm rejection (see
   [Secrets Vault Integration](../guides/secrets-vault-integration.md) for the full fleet rotation
   checklist).
+
+## `GLM 5.3 HTTP 400 (code 1210)` — `reasoning_effort: medium` rejected server-side
+
+Exact observed errors:
+
+```text
+HTTP 400 ... This model always engages in thinking and cannot be disabled; please use low, high, or max
+Fallback activated: glm-5.3 → glm-5.2
+```
+
+### Cause
+
+Z.ai stopped accepting `reasoning_effort: medium` on the GLM 5.3 Coding Plan endpoint
+(`api.z.ai/api/coding/paas/v4`) with HTTP 400 code 1210. This is a **service-side change, not an
+installation problem**: the same configuration worked hours earlier the same day, and the client-side
+list `GLM53_EFFORTS` in `agent/reasoning_effort.py` still contains `medium` on upstream `main`
+(updating Hermes does not help). Live probe confirms: `low` and `high` answer with `glm-5.3`,
+`medium` returns 400 and triggers the fallback.
+
+Two symptom variants depending on configuration:
+
+- With a fallback provider configured: every turn silently downgrades to `glm-5.2` (the first sign is
+  a fallback on every single turn).
+- With `fallback_providers: []`: the same error is invisible as a fallback — the turn simply fails.
+
+The general lesson: a value accepted and "verified live" in a past version can be dropped by the
+provider without notice; the first symptom is a per-turn fallback (or silent turn failure).
+
+### Fix
+
+Change the effort level to one the endpoint still accepts (`low`, `high`, or `max`) in every affected
+profile:
+
+```yaml
+agent:
+  reasoning_effort: high
+```
+
+The gateway hot-reloads configuration — no restart needed. Keep a backup copy of the edited files
+before changing a fleet of profiles at once.
+
+### Related caveats from the same incident
+
+- A CLI probe using a mixed flag set can return an unrelated `invalid_params` error; rerun the probe
+  with the minimal flag set (`-Q --reasoning -q`) to isolate the real behavior.
+- After editing `~/.hermes/config.yaml` and the profile configs, verify each profile with a live
+  probe: in the source incident, some specialist profiles' CLI probes timed out waiting for the
+  gateway (`_ensure_gateway_session`) before even reaching the model — the config change was applied
+  but not verified for those profiles.
 
 ## `Gateway network "error storm" + nightly secret-load failures`
 

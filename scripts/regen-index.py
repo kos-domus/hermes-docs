@@ -17,11 +17,13 @@ def parse_frontmatter(path):
     for line in lines[1:]:
         if line == "---":
             break
-        if line.startswith("- ") and key == "tags":
-            tags.append(line[2:].strip().strip('"').strip("'"))
-        elif line.startswith("- ") and key == "sources":
+        s = line.strip()
+        # list items at ANY indent (docs mix indented, flush-left, inline flow styles)
+        if s.startswith("- ") and key in ("tags", "sources"):
+            if key == "tags":
+                tags.append(s[2:].strip().strip('"').strip("'"))
             continue
-        elif ":" in line and not line.startswith(" "):
+        if ":" in line and not line.startswith(" "):
             key, _, val = line.partition(":")
             val = val.strip()
             if val.startswith("[") and val.endswith("]"):

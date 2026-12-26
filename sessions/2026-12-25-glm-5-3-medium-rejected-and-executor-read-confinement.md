@@ -2,7 +2,7 @@
 title: "GLM 5.3 rifiuta reasoning_effort medium (HTTP 400/1210) e letture confinate per gli esecutori claude -p"
 date: "2026-12-25"
 author: "kos-domus"
-status: "ready"
+status: "processed"
 tags: ["troubleshooting", "configuration", "security", "permissions", "automation", "multi-agent"]
 session_type: "hermes"
 client: ""

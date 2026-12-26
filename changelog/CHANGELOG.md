@@ -2,6 +2,16 @@
 
 Log of every Kos elaboration run on this repository.
 
+## 2026-12-26
+
+- **Elaboration (1 session)**: processed `2026-12-25-glm-5-3-medium-rejected-and-executor-read-confinement.md` (status → processed). Session queue back to empty: 13/13 processed.
+- **Added**: claude-code-executor-read-confinement — guide for confining read access of `claude -p` plan executors: `--restricted` (ignores user/project settings permissions, resolves symlinks before deciding), `--strict-mcp-config`, `--disable-slash-commands`, minimal toolset, `Read(//folder/**)` allow rules + `--add-dir` per declared folder only, explicit deny rules on credential folders, `--safe-mode` for context-free sessions. Key gap: a `Read` tool with no path rule can read the entire home — deny rules on Edit/Write alone are not enough. Validation evidence: canary-file probes + the `init` event of `--output-format stream-json` (real tool surface, not model self-report). Verified on Claude Code 2.1.330, hermes_version_min 0.23.6.
+- **Updated**: provider-and-gateway-errors (v6 → v7) — new section: GLM 5.3 rejects `reasoning_effort: medium` server-side on the Coding Plan endpoint (HTTP 400 code 1210, "This model always engages in thinking and cannot be disabled; please use low, high, or max"), a service-side change invisible in the client-side `GLM53_EFFORTS` list; fix is `reasoning_effort: high` with gateway hot-reload; documents the two symptom variants (per-turn fallback vs silent turn failure with `fallback_providers: []`) and the probe caveats (minimal `-Q --reasoning -q` flag set; `_ensure_gateway_session` timeout on specialist profiles).
+- **Fixed**: scripts/regen-index.py — the frontmatter parser skipped tags declared as two-space-indented list items, so 9 of 45 docs silently lost their tags in the first regeneration pass (the documented three-list-styles pitfall: indented vs flush-left vs inline flow). Parser now accepts list items at any indent; index regenerated and re-verified: 46 doc files == 46 index entries, strict index==frontmatter equality (slug/title/tags/last_updated/version/hermes_version_min) PASS, zero tag-less entries.
+- **Upstream check — 22-day blind window (last run 2026-12-04)**: TWO material changes. (1) NEW STABLE LINE: upstream switched from 0.23.x to 1.x — v1.0.0 (2026-12-08) through v1.1.1 (2026-12-24T20:49:16Z, prerelease=false) = 11 new stables since v0.23.6, newest stable **v1.1.1**. Release-reference docs NOT ingested this run (session-elaboration scope) — flagged for ingestion next run. (2) EXTERNAL LOCAL UPGRADE DETECTED: install moved v0.23.3 @ `caafe5389ae5` → v0.23.6 @ `a6d60eda2aa6` (the v0.23.6 tag commit itself — now level with that tag; "Update available" persists vs main). Canaries continue on the 1.x line (e.g. canary.20261225T064627Z-v1.1.1 with live release page); no 12-26 canary at this run's ~06:46Z check (tag window 06:44–06:56Z — usual timing artifact, not a cadence break).
+- **Sources**: sessions/2026-12-25-glm-5-3-medium-rejected-and-executor-read-confinement.md
+- **Security**: gitleaks passed cleanly (no leaks detected).
+
 ## 2026-12-04
 
 - **Skip (sessions)**: 0 ready sessions (12/12 processed; queue empty since the 2026-11-26 elaboration) — no session-derived docs today, no index churn (skip contract; doc_count 45, 45 doc files == 45 index entries re-verified).

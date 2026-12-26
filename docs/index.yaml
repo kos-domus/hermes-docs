@@ -1,5 +1,5 @@
-generated_at: '2026-12-02'
-doc_count: 45
+generated_at: '2026-12-26'
+doc_count: 46
 categories:
 - getting-started
 - guides
@@ -34,6 +34,20 @@ docs:
   last_updated: '2026-06-05'
   version: 1
   hermes_version_min: 0.14.0
+- slug: claude-code-executor-read-confinement
+  title: Confine Read Access for Claude Code Plan Executors
+  category: guides
+  tags:
+  - security
+  - least-privilege
+  - claude-code
+  - executors
+  - plan-execution
+  - permissions
+  path: docs/guides/claude-code-executor-read-confinement.md
+  last_updated: '2026-12-26'
+  version: 1
+  hermes_version_min: 0.23.6
 - slug: client-compartment-isolation
   title: Client Compartment Isolation for a Single-User Agent Fleet
   category: guides
@@ -710,8 +724,8 @@ docs:
   - mcp
   - codex
   path: docs/troubleshooting/provider-and-gateway-errors.md
-  last_updated: '2026-11-11'
-  version: 6
+  last_updated: '2026-12-26'
+  version: 7
   hermes_version_min: 0.14.0
 - slug: samba-apparmor-denials
   title: Samba Shares Denied by apparmor-profiles Package (Ubuntu)
